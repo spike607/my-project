@@ -4,3 +4,26 @@
 
 .region-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.region-card{background:#fff9e9;border:1px solid #cbbd9b;border-radius:7px;overflow:hidden;box-shadow:0 3px 0 #c8b891}.region-art{height:118px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(#b7c98c,#779866)}.region-art:before,.region-art:after{content:"";position:absolute;width:170px;height:130px;border-radius:50%;background:#58794e;bottom:-95px;left:-35px}.region-art:after{left:auto;right:-25px;bottom:-80px;background:#466a45}.region-art span{font-size:62px;z-index:1;filter:drop-shadow(0 5px 2px #263b2b55)}.region-art small{position:absolute;left:10px;top:9px;color:#fff8df;background:#263e2bbd;padding:4px 7px;border-radius:3px;font-size:9px;z-index:2}.region-thorns .region-art{background:linear-gradient(#c8c28d,#8e9b60)}.region-thorns .region-art:before,.region-thorns .region-art:after{background:#697844}.region-dark .region-art{background:linear-gradient(#7b8290,#4c654e)}.region-dark .region-art:before,.region-dark .region-art:after{background:#344b3c}.region-info{padding:11px}.region-info h3{font-family:"Ma Shan Zheng",serif;font-weight:400;font-size:21px;margin:0}.region-info p{font-size:10px;line-height:1.6;color:#81765e;min-height:32px}.region-meta{display:flex;justify-content:space-between;font-size:9px;color:#8d7546;border-top:1px solid #e4d8bd;padding:7px 0}.region-info .action-btn{width:100%;font-size:10px;padding:8px 5px}.bestiary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.bestiary-card{background:#f0ead8;border:1px solid #d8c9a6;border-radius:6px;padding:11px;text-align:center}.bestiary-card>span{font-size:38px;display:block}.bestiary-card b,.bestiary-card small{display:block}.bestiary-card b{font-size:12px;margin-top:4px}.bestiary-card small{font-size:9px;color:#8a7c60;margin-top:3px}.bestiary-card p{font-size:10px;line-height:1.5;color:#7b7059}.bestiary-card em{font-size:9px;color:#9b7040;font-style:normal}
 @media(max-width:720px){.region-grid{grid-template-columns:1fr}.region-card{display:grid;grid-template-columns:112px 1fr}.region-art{height:100%;min-height:160px}.region-info p{min-height:0}.bestiary-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* 2010 Youkia evolution-workbench reconstruction */
+.evolution-workbench{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;gap:10px;padding:10px;background:#e4efc8;border:1px solid #91b46b;border-radius:8px;box-shadow:inset 0 0 0 4px #f5f8e9}
+.evolution-guide,.evolution-roster{background:#f8f8e9;border:1px solid #b6c99a;border-radius:6px;padding:10px;align-self:start}
+.evolution-guide h3,.evolution-roster h3{margin:0 0 8px;color:#4c7839;font-size:15px}
+.evolution-guide p{font-size:11px;line-height:1.7;color:#66745a}
+.evolution-guide-art{height:86px;display:grid;place-items:center;font-size:52px;background:radial-gradient(ellipse,#d8edb8,#f4f6e6);border:1px solid #d1dfb9;border-radius:5px;margin:10px 0}
+.evolution-guide small{font-size:9px;color:#71805e;line-height:1.6;display:block}
+.evolution-guide a{font-size:10px;color:#4b7e38;display:block;margin-top:10px}
+.evolution-heading{font-size:14px;font-weight:700;color:#557b3c;padding:5px 8px;margin-bottom:7px;border-bottom:2px solid #a9c58a}
+.evolution-heading small{float:right;font-size:9px;font-weight:400;color:#8a956e}
+.evolution-recipe{display:grid;grid-template-columns:minmax(78px,1fr) 18px minmax(72px,.9fr) 22px minmax(78px,1fr) auto;align-items:center;gap:5px;padding:8px;margin-bottom:7px;background:#f8faed;border:1px solid #c2d5a7;border-radius:5px;box-shadow:0 2px 0 #cad8b5}
+.evolution-plant,.evolution-material,.evolution-result{text-align:center;min-width:0}
+.evolution-plant span,.evolution-material span,.evolution-result span{display:block;font-size:24px;height:29px}
+.evolution-plant b,.evolution-material b,.evolution-result b{display:block;font-size:10px;white-space:normal;color:#4f6042}
+.evolution-plant small,.evolution-material small,.evolution-result small{display:block;font-size:9px;color:#899275;margin-top:3px}
+.evolution-plus,.evolution-arrow{text-align:center;color:#82a95e;font-size:17px;font-weight:bold}
+.evolution-recipe .action-btn{font-size:10px;padding:7px 9px;white-space:nowrap}
+.evolution-plant-card{display:flex;align-items:center;gap:7px;padding:7px 4px;border-bottom:1px solid #e0e7d0}
+.evolution-plant-card>span{font-size:28px}
+.evolution-plant-card b,.evolution-plant-card small{display:block;font-size:10px}
+.evolution-plant-card small{font-size:9px;color:#849071;margin-top:2px}
+@media(max-width:760px){.evolution-workbench{grid-template-columns:1fr}.evolution-guide{display:grid;grid-template-columns:1fr 70px;column-gap:10px}.evolution-guide h3,.evolution-guide p,.evolution-guide small,.evolution-guide a{grid-column:1}.evolution-guide-art{grid-column:2;grid-row:1/4;height:70px}.evolution-recipe{grid-template-columns:1fr 14px 1fr 14px 1fr}.evolution-recipe .action-btn{grid-column:1/-1;width:100%}.evolution-roster{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.evolution-roster h3{grid-column:1/-1}}
