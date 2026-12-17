@@ -1,0 +1,76 @@
+name: Inspect public PVZOL cache archive
+
+on:
+  push:
+    branches:
+      - research/inspect-public-pvz-cache
+    paths:
+      - .github/workflows/inspect-public-pvz-cache.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download publicly linked cache archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y p7zip-full
+          curl -fL --retry 3 --retry-delay 2 \
+            https://github.com/pvzolnoob/pvzolhelper/raw/refs/heads/main/cache.rar \
+            -o /tmp/pvzol-cache.rar
+          echo "Downloaded archive bytes: $(stat -c%s /tmp/pvzol-cache.rar)"
+          7z t /tmp/pvzol-cache.rar
+          7z l -slt /tmp/pvzol-cache.rar > /tmp/pvzol-cache-list.txt
+      - name: Summarize archive paths without publishing asset files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import collections
+          text = Path('/tmp/pvzol-cache-list.txt').read_text(errors='replace')
+          entries = []
+          for block in text.split('----------'):
+              fields = {}
+              for line in block.splitlines():
+                  if ' = ' in line:
+                      k, v = line.split(' = ', 1)
+                      fields[k.strip()] = v.strip()
+              p = fields.get('Path')
+              if p and fields.get('Folder') != '+':
+                  try:
+                      size = int(fields.get('Size', '0'))
+                  except ValueError:
+                      size = 0
+                  entries.append((p, size))
+          ext_counts = collections.Counter(Path(p).suffix.lower() or '[no extension]' for p, _ in entries)
+          interesting = [(p, s) for p, s in entries if any(k in p.lower() for k in
+              ('organism', 'plant', 'zombie', 'battle', 'skill', 'effect', 'map', 'scene', 'static'))]
+          media = [(p, s) for p, s in entries if Path(p).suffix.lower() in
+              ('.png', '.jpg', '.jpeg', '.gif', '.swf', '.webp', '.bmp', '.flv', '.mp3', '.wav')]
+          out = []
+          out.append('# Public PVZOL cache archive inspection')
+          out.append('')
+          out.append(f'- Files: **{len(entries)}**')
+          out.append(f'- Media-like files: **{len(media)}**')
+          out.append(f'- Total uncompressed bytes: **{sum(s for _, s in entries)}**')
+          out.append('')
+          out.append('## File extensions')
+          out.extend(f'- {k}: {v}' for k, v in ext_counts.most_common())
+          out.append('')
+          out.append('## Media file paths (first 250)')
+          out.extend(f'- `{p}` ({s} bytes)' for p, s in media[:250])
+          out.append('')
+          out.append('## Game-related path matches (first 150)')
+          out.extend(f'- `{p}` ({s} bytes)' for p, s in interesting[:150])
+          Path('/tmp/report.md').write_text('\n'.join(out))
+          print('\n'.join(out))
+          Path('/tmp/report.md').read_text()
+          PY
+          cat /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
