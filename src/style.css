@@ -131,3 +131,35 @@
 .hunt-enemy-preview .primary{white-space:nowrap}
 .hunt-history-note{font-size:10px;color:#92866a;margin:0}
 @media(max-width:620px){.hunt-command-head{padding:10px}.hunt-command-head h3{font-size:21px}.hunt-plant-picker{gap:5px}.hunt-region-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.hunt-cave-preview{grid-template-columns:1fr}.cave-illustration{min-height:125px}.hunt-enemy-preview{align-items:stretch;flex-direction:column}.hunt-enemy-preview .primary{width:100%}}
+
+/* Classic illustrated camp hub, inspired by the original game's map/signpost navigation rather than modern dashboard cards. */
+.camp-map{position:relative;isolation:isolate;min-height:590px;margin:18px 3% 0;overflow:hidden;border:7px solid #f7f0d8;outline:1px solid #b9a77b;border-radius:8px;background:linear-gradient(#b9d4c1 0%,#d8dfb1 44%,#a7bd7c 45%,#8ba567 100%);box-shadow:inset 0 0 0 2px #c7b58a,0 5px 12px #37452b25}
+.camp-sky{position:absolute;inset:0 0 42% 0;overflow:hidden;background:linear-gradient(#a8cbd0,#d9dfb3)}
+.camp-sun{position:absolute;right:12%;top:12%;width:76px;height:76px;border-radius:50%;background:#f6d77e;box-shadow:0 0 0 12px #f6d77e25,0 0 32px #fff0b8}
+.camp-cloud{position:absolute;width:100px;height:25px;border-radius:50px;background:#f5f1d5aa;top:25%}
+.camp-cloud:before,.camp-cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;width:40px;height:40px;top:-17px;left:17px}.camp-cloud:after{left:48px;width:33px;height:33px;top:-10px}
+.cloud-a{left:13%}.cloud-b{right:30%;top:15%;transform:scale(.7)}
+.camp-mountain{position:absolute;bottom:-40px;width:60%;height:150px;border-radius:50% 50% 0 0;background:#94ad79}
+.mountain-a{left:-12%;transform:rotate(-7deg)}.mountain-b{right:-10%;height:190px;background:#819d69;transform:rotate(8deg)}
+.camp-title-sign{position:absolute;z-index:3;top:18px;left:50%;transform:translateX(-50%);min-width:210px;text-align:center;padding:8px 20px 10px;background:#e7d5a4;border:4px solid #936e43;border-radius:7px;box-shadow:0 5px 0 #765a3b,0 7px 12px #273e2c33;color:#405438}
+.camp-title-sign:before{content:"";position:absolute;left:50%;top:100%;width:9px;height:26px;background:#88653f;transform:translateX(-50%)}
+.camp-title-sign span,.camp-title-sign small{display:block;font-size:8px;letter-spacing:2px;color:#8c754c}.camp-title-sign b{display:block;font:26px "Ma Shan Zheng",serif;color:#3e5b38}.camp-title-sign small{letter-spacing:0}
+.camp-player-plants{position:absolute;z-index:2;left:5%;right:5%;top:31%;height:100px;display:flex;justify-content:space-around;align-items:end;pointer-events:none}
+.camp-companion{display:flex;flex-direction:column;align-items:center;gap:1px;filter:drop-shadow(0 3px 2px #34472d55)}
+.camp-companion>span{font-size:43px;line-height:1}.camp-companion b{font-size:9px;color:#344c31;text-shadow:0 1px #f6f0d8}.camp-companion small{font-size:8px;color:#fdf4d7;text-shadow:0 1px 3px #253a23}
+.companion-1{transform:translateY(-11px)}.companion-2{transform:translateY(4px)}
+.camp-path{position:absolute;z-index:0;left:29%;right:29%;top:46%;height:52%;background:#d5c18f;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.95}
+.camp-building-grid{position:absolute;z-index:4;inset:45% 3% 17%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px 10px;align-items:end}
+.camp-building{position:relative;min-width:0;min-height:92px;padding:20px 5px 8px;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:3px;color:#4c5738;background:linear-gradient(#f3e6bf,#d9c18a);border:3px solid #967347;border-radius:5px;box-shadow:0 5px 0 #775c3c,0 7px 10px #263d2c30;cursor:pointer;transition:transform .15s,filter .15s}
+.camp-building:hover{transform:translateY(-4px);filter:brightness(1.05)}
+.building-roof{position:absolute;left:5%;right:5%;top:-12px;height:22px;background:#a75b3d;border:2px solid #78472f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.camp-building:nth-child(3n) .building-roof{background:#748c54}.camp-building:nth-child(3n + 2) .building-roof{background:#c49a54}
+.building-icon{font:23px Georgia,serif;color:#5b7247;line-height:1.05}.camp-building b{font:14px "Ma Shan Zheng",serif;white-space:nowrap}.camp-building small{font-size:8px;color:#8a7854;white-space:nowrap}
+.building-0{grid-column:1;grid-row:1}.building-1{grid-column:2;grid-row:1}.building-2{grid-column:3;grid-row:1}.building-3{grid-column:4;grid-row:1}.building-4{grid-column:5;grid-row:1}.building-5{grid-column:6;grid-row:1}.building-6{grid-column:2;grid-row:2}.building-7{grid-column:3;grid-row:2}.building-8{grid-column:4;grid-row:2}.building-9{grid-column:5;grid-row:2}.building-10{grid-column:6;grid-row:2}
+.camp-footer{position:absolute;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);padding:10px 4%;background:#293e2c;color:#f4edda;border-top:4px solid #b18a4e}
+.camp-footer>div{display:flex;align-items:center;gap:8px;justify-content:center}.camp-footer>div+div{border-left:1px solid #75845b}.camp-footer small{font-size:9px;color:#c6cba7}.camp-footer b{font:19px Georgia,serif;color:#f1d17d}.camp-footer span{font-size:8px;color:#c6cba7}
+.camp-quick-links{margin:14px 4%;padding:12px 15px;background:#e7ddbf;border:1px solid #c9b98f;border-radius:6px}
+.camp-quick-heading{display:flex;justify-content:space-between;align-items:center;color:#50643f;font:17px "Ma Shan Zheng",serif}.camp-quick-heading small{font:10px "Noto Sans SC",sans-serif;color:#918365}
+.camp-quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}.camp-quick-grid button{padding:9px 5px;background:#f7f0da;border:1px solid #c8b78e;border-radius:4px;color:#596c45;font-size:10px;cursor:pointer}
+.camp-history-note{margin:0 4%;padding:10px 14px;border-left:4px solid #a87c46;background:#f0e8d2}.camp-history-note b{font-size:11px;color:#5b6845}.camp-history-note p{font-size:10px;line-height:1.6;color:#877c61;margin:4px 0 0}
+@media(max-width:700px){.camp-map{min-height:640px;margin:10px 2% 0}.camp-title-sign{top:12px;min-width:175px;padding:6px 12px}.camp-title-sign b{font-size:22px}.camp-player-plants{top:28%;left:2%;right:2%}.camp-companion>span{font-size:34px}.camp-building-grid{inset:42% 2% 17%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:12px 8px}.camp-building{min-height:78px;padding-top:16px}.camp-building b{font-size:12px}.camp-building small{font-size:8px}.building-0{grid-column:1;grid-row:1}.building-1{grid-column:2;grid-row:1}.building-2{grid-column:3;grid-row:1}.building-3{grid-column:1;grid-row:2}.building-4{grid-column:2;grid-row:2}.building-5{grid-column:3;grid-row:2}.building-6{grid-column:1;grid-row:3}.building-7{grid-column:2;grid-row:3}.building-8{grid-column:3;grid-row:3}.building-9{grid-column:1;grid-row:4}.building-10{grid-column:2;grid-row:4}.camp-footer{padding:8px 2%;gap:2px}.camp-footer>div{gap:4px;flex-wrap:wrap}.camp-footer b{font-size:16px}.camp-footer small,.camp-footer span{font-size:8px}.camp-quick-grid{grid-template-columns:repeat(2,1fr)}}
