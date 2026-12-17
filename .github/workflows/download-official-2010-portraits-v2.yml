@@ -1,0 +1,55 @@
+name: Download official 2010 PVZOL original portraits (verified)
+
+on:
+  push:
+    branches:
+      - research/inspect-public-pvz-cache
+    paths:
+      - .github/workflows/download-official-2010-portraits-v2.yml
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download and verify eight official 2010 original artworks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          mkdir -p /tmp/portraits
+          base="http://cdn.pvz.youkia.info/uploadimg/image/pvz%20ol"
+          ids=(
+            "1276529325477271181:害羞百合"
+            "1276529422717662689:玫瑰皇后"
+            "12765294681302857960:朋克枪手"
+            "1276529513747250915:海盗炮手"
+            "1276529588764262561:迈克尔杰克逊僵尸"
+            "12765296751788950967:棒球运动员僵尸"
+            "12765297391567392765:乔丹僵尸"
+            "12765298211762436937:小罗纳尔多僵尸"
+          )
+          for item in "${ids[@]}"; do
+            id="${item%%:*}"
+            name="${item#*:}"
+            out="/tmp/portraits/$name.jpg"
+            curl -fL --max-time 20 -sS "$base/$id.jpg" -o "$out"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import hashlib
+          for p in sorted(Path('/tmp/portraits').glob('*')):
+              im=Image.open(p)
+              print(f'{p.name}\t{im.format}\t{im.width}x{im.height}\t{p.stat().st_size} bytes\t{hashlib.sha256(p.read_bytes()).hexdigest()}')
+          PY
+      - name: Upload one-day private inspection artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-2010-pvzol-original-artworks
+          path: /tmp/portraits/*
+          if-no-files-found: error
+          retention-days: 1
