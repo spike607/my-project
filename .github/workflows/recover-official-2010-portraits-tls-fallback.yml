@@ -1,0 +1,37 @@
+name: Recover official 2010 PVZOL portrait URLs (TLS fallback)
+
+on:
+  push:
+    branches:
+      - research/inspect-public-pvz-cache
+    paths:
+      - .github/workflows/recover-official-2010-portraits-tls-fallback.yml
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch official 2010 portrait article with legacy TLS fallback
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -k -L --max-time 25 -sS \
+            "https://cdn.pvz.youkia.info/index.php/news/detail?id=17" \
+            -o /tmp/article.html -w "HTTP=%{http_code} bytes=%{size_download} type=%{content_type} final=%{url_effective}\n"
+          python3 - <<'PY'
+          import re
+          from html import unescape
+          from pathlib import Path
+          s=Path('/tmp/article.html').read_text(errors='replace')
+          print('TITLE', (re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S) or [None,''])[1][:200])
+          for m in re.finditer(r'<img[^>]+>',s,re.I):
+              tag=m.group(0)
+              src=re.search(r'(?:src|data-src)=["\']([^"\']+)',tag,re.I)
+              alt=re.search(r'alt=["\']([^"\']*)',tag,re.I)
+              if src:
+                  print('IMG', unescape(alt.group(1) if alt else ''), unescape(src.group(1)))
+          PY
