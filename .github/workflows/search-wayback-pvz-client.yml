@@ -1,0 +1,47 @@
+name: Search Wayback for early PVZOL client SWFs
+
+on:
+  push:
+    branches:
+      - research/inspect-public-pvz-cache
+    paths:
+      - .github/workflows/search-wayback-pvz-client.yml
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query Internet Archive CDX for original client captures
+        shell: bash
+        run: |
+          set -euo pipefail
+          queries=(
+            "url=s46.youkia.pvz.youkia.com%2Fyoukia%2Fmain.swf"
+            "url=pvz.youkia.com%2Fyoukia%2Fmain.swf"
+            "url=pvz.youkia.com%2F*"
+          )
+          for q in "${queries[@]}"; do
+            echo "=== $q ==="
+            if [ "$q" = "url=pvz.youkia.com%2F*" ]; then
+              curl -G -sS --max-time 25 "https://web.archive.org/cdx/search/cdx" \
+                --data-urlencode "url=pvz.youkia.com/*" \
+                --data-urlencode "matchType=prefix" \
+                --data-urlencode "output=json" \
+                --data-urlencode "filter=statuscode:200" \
+                --data-urlencode "filter=original:.*\\.swf.*" \
+                --data-urlencode "fl=timestamp,original,statuscode,length" \
+                --data-urlencode "collapse=urlkey" | head -c 12000
+            else
+              curl -G -sS --max-time 25 "https://web.archive.org/cdx/search/cdx" \
+                --data-urlencode "$q" \
+                --data-urlencode "output=json" \
+                --data-urlencode "filter=statuscode:200" \
+                --data-urlencode "fl=timestamp,original,statuscode,length" \
+                --data-urlencode "collapse=digest"
+            fi
+            echo
+          done
