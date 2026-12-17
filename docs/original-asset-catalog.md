@@ -53,3 +53,8 @@
 ### 同期植物进化体系补充
 - [Youkia《PVZ OL 进化系统介绍》](https://www.youkia.com/index.php/news/read?id=117)记载：进化素材可由狩猎战利品、商店购买、礼包获得；进化后植物等级保持不变。
 - 同文给出太阳花→小狐花→害羞百合→玫瑰皇后（或海盗女船长）的路线线索。该路线属于2010年8月攻略记录，与11月官方合成示例应分别记录，不要把名称“太阳花”未经核对直接等同于“黄豆炮妹妹”。
+
+
+
+
+已将官方原画文章及角色故事中可核验的角色名称整理为 `src/data/original-characters.js`，在图鉴展示角色阵营、证据类型、故事简介和立绘提取状态。官方原画文章明确展示害羞百合、玫瑰皇后、朋克枪手、海盗炮手、MJ僵尸、棒球运动员僵尸、乔丹僵尸、小罗纳尔多僵尸；角色故事页补充太阳花妹妹、小狐花、食人花、大嘴怪、黑暗黄豆炮、猫王僵尸与阿凡达系列。当前尚未取得每张单独原画的稳定图片文件，故未将宣传合照错误裁切或映射成个人头像。参考：Youkia 原画文章 https://pvz.youkia.com/index.php/news/detail?id=17；植物故事 https://pvz.youkia.com/index.php/news/detail?id=20；僵尸故事 https://pvz.youkia.com/index.php/news/detail?id=99。
