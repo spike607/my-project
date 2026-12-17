@@ -1,10 +1,11 @@
 /**
  * Characters explicitly named in Youkia's 2010 original art/story archives.
- * Individual image files are not yet extracted from the legacy article, so do
+ * Candidate URLs below are unverified and must not be used as production textures. No image is considered recovered until downloaded and visually checked. Do
  * not render the shared promo image as if it were each character's portrait.
  */
+export const ORIGINAL_ART_ARTICLE_URL = "https://pvz.youkia.com/index.php/news/detail?id=17";
 export const originalCharacters = [
- {name:"太阳花妹妹",side:"植物",evidence:"官方角色故事",era:"2010",portrait:"待提取",detail:"花朵世界的公主；官方故事记载其收集战利品首饰。"},
+ {name:"太阳花妹妹",side:"植物",evidence:"官方角色故事",era:"2010",portraitCandidate:null,detail:"花朵世界的公主；官方故事记载其收集战利品首饰。"},
  {name:"小狐花",side:"植物",evidence:"官方角色故事与进化资料",era:"2010",portrait:"待提取",detail:"由黄豆炮妹妹与狐狸花进化而来。"},
  {name:"害羞百合",side:"植物",evidence:"官方原画名单与角色故事",era:"2010",portrait:"https://images.17173cdn.com/2010/web/2010/06/13/1ddee.jpg",detail:"官方原画文章列出的植物角色。"},
  {name:"玫瑰皇后",side:"植物",evidence:"官方原画名单与进化资料",era:"2010",portrait:"https://images.17173cdn.com/2010/web/2010/06/13/2ddee.jpg",detail:"太阳花系进化路线中的高级植物。"},
