@@ -4,12 +4,13 @@ import { spawn } from "node:child_process";
 import { chromium } from "playwright";
 
 test("browser flow: camp → hunting setup → battle rounds → return, desktop and mobile", async () => {
-  const server = spawn("python3", ["-m", "http.server", "4173", "--bind", "127.0.0.1"], { stdio: "ignore" });
+  const baseUrl = process.env.BASE_URL || "http://127.0.0.1:4173/";
+  const server = process.env.BASE_URL ? null : spawn("python3", ["-m", "http.server", "4173", "--bind", "127.0.0.1"], { stdio: "ignore" });
   let browser;
   try {
     let ready = false;
     for (let i = 0; i < 40; i++) {
-      try { const response = await fetch("http://127.0.0.1:4173/"); if (response.ok) { ready = true; break; } } catch {}
+      try { const response = await fetch(baseUrl); if (response.ok) { ready = true; break; } } catch {}
       await new Promise(resolve => setTimeout(resolve, 250));
     }
     assert.equal(ready, true, "static test server should start");
@@ -17,7 +18,7 @@ test("browser flow: camp → hunting setup → battle rounds → return, desktop
     const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
-    await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+    await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     await page.locator(".camp-map").waitFor();
     assert.equal(await page.locator(".camp-building").count(), 11);
 
@@ -50,6 +51,6 @@ test("browser flow: camp → hunting setup → battle rounds → return, desktop
     assert.deepEqual(pageErrors, [], "page should not emit uncaught JavaScript errors");
   } finally {
     if (browser) await browser.close();
-    server.kill();
+    if (server) server.kill();
   }
 });
