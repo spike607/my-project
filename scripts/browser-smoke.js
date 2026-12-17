@@ -31,9 +31,9 @@ test("browser flow: camp → hunting setup → battle rounds → return, desktop
     await page.locator('[data-action="round"]').click();
     await page.locator("#phaser-battle canvas").waitFor({ timeout: 30000 });
     await page.locator('[data-action="round"]').click();
-    await page.locator('[data-action="leave"]').waitFor({ timeout: 10000 });
+    await page.locator('.primary[data-action="leave"]').waitFor({ timeout: 10000 });
     assert.match(await page.locator(".battle-log").innerText(), /造成/);
-    await page.locator('[data-action="leave"]').click();
+    await page.locator('.primary[data-action="leave"]').click();
     await page.locator(".hunt-command").waitFor();
     await page.locator('[data-action="home"]').click();
     await page.locator(".camp-map").waitFor();
