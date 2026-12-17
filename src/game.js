@@ -1,4 +1,5 @@
 import { evolutionRecipes } from "./data/evolution-recipes.js";
+import { applyEvolution } from "./systems/evolution-transaction.js";
 const $ = (s) => document.querySelector(s);
 const state = {
   coins: 12800, leaves: 36, turn: 1, selected: 0, battle: null,
@@ -63,17 +64,11 @@ function action(type,id){
  if(type==="buy"){if(state.coins<600){alert("金币不足。");return;}state.coins-=600;state.items[id]=(state.items[id]||0)+1;updateResources();showScreen("market");return;}
  if(type==="evolve"){
   const r=recipes[Number(id)];if(!r)return;
-  const p=state.plants.find(x=>x.name===r.from);
-  const required=r.catalystQuantity||1, material=state.items[r.catalyst]||0, missing=[];
-  if(!p)missing.push("未拥有原植物："+r.from);else if(p.level<r.level)missing.push("等级不足（需要 Lv."+r.level+"）");
-  if(material<required)missing.push("缺少素材："+r.catalyst+" ×"+required);
-  if(r.coinCost!==null&&state.coins<r.coinCost)missing.push("金币不足（需要 "+r.coinCost+"）");
-  if(missing.length){alert("暂不能进化：\\n"+missing.join("\\n"));return;}
-  if(!confirm("确认将「"+r.from+"」进化为「"+r.to+"」？\\n将消耗 "+r.catalyst+" ×"+required+(r.coinCost!==null?" 和 "+r.coinCost+" 金币":"")+"。"))return;
-  const hpRatio=p.hp/Math.max(1,p.maxHp);
-  state.items[r.catalyst]-=required;if(r.coinCost!==null)state.coins-=r.coinCost;
-  p.name=r.to;p.emoji="🌺";p.maxHp+=10;p.hp=Math.round(p.maxHp*hpRatio);p.attack+=4;
-  state.log.push(p.name+"完成进化！");updateResources();renderRoster();showScreen("plants");
+  const result=applyEvolution({recipe:r,plants:state.plants,inventory:state.items,coins:state.coins});
+  if(!result.ok){alert("暂不能进化：\\n"+result.errors.join("\\n"));return;}
+  if(!confirm("确认将「"+r.from+"」进化为「"+r.to+"」？\\n这将消耗配方要求的素材"+(r.coinCost!==null?"及 "+r.coinCost+" 金币":"")+"。"))return;
+  state.plants=result.plants;state.items=result.inventory;state.coins=result.coins;
+  state.log.push(r.from+"进化为"+r.to+"。");updateResources();renderRoster();showScreen("plants");
  }
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-screen]");if(!b)return;const name=b.dataset.screen;if(name==="home"){$("#screen-layer").hidden=true;return;}showScreen(name);document.querySelectorAll(".bottom-nav button").forEach(x=>x.classList.toggle("active",x.dataset.screen===name));});
