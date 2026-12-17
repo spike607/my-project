@@ -12,3 +12,9 @@ jobs:
         with:
           node-version: 20
       - run: npm test
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Run browser acceptance flow
+        run: node scripts/browser-smoke.js
