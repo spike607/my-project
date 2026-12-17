@@ -28,49 +28,38 @@ jobs:
           echo "Downloaded archive bytes: $(stat -c%s /tmp/pvzol-cache.rar)"
           7z t /tmp/pvzol-cache.rar
           7z l -slt /tmp/pvzol-cache.rar > /tmp/pvzol-cache-list.txt
+          echo "Archive listing Path lines: $(grep -c '^Path = ' /tmp/pvzol-cache-list.txt || true)"
       - name: Summarize archive paths without publishing asset files
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import collections
+          import collections, re
           text = Path('/tmp/pvzol-cache-list.txt').read_text(errors='replace')
           entries = []
-          for block in text.split('----------'):
-              fields = {}
-              for line in block.splitlines():
-                  if ' = ' in line:
-                      k, v = line.split(' = ', 1)
-                      fields[k.strip()] = v.strip()
-              p = fields.get('Path')
-              if p and fields.get('Folder') != '+':
-                  try:
-                      size = int(fields.get('Size', '0'))
-                  except ValueError:
-                      size = 0
-                  entries.append((p, size))
+          blocks = re.split(r'(?m)(?=^Path = )', text)
+          for block in blocks:
+              p = re.search(r'(?m)^Path = (.+)$', block)
+              size = re.search(r'(?m)^Size = (\d+)$', block)
+              folder = re.search(r'(?m)^Folder = (.+)$', block)
+              if p and size and not (folder and folder.group(1).strip() == '+'):
+                  entries.append((p.group(1).strip(), int(size.group(1))))
           ext_counts = collections.Counter(Path(p).suffix.lower() or '[no extension]' for p, _ in entries)
           interesting = [(p, s) for p, s in entries if any(k in p.lower() for k in
               ('organism', 'plant', 'zombie', 'battle', 'skill', 'effect', 'map', 'scene', 'static'))]
           media = [(p, s) for p, s in entries if Path(p).suffix.lower() in
               ('.png', '.jpg', '.jpeg', '.gif', '.swf', '.webp', '.bmp', '.flv', '.mp3', '.wav')]
-          out = []
-          out.append('# Public PVZOL cache archive inspection')
-          out.append('')
-          out.append(f'- Files: **{len(entries)}**')
-          out.append(f'- Media-like files: **{len(media)}**')
-          out.append(f'- Total uncompressed bytes: **{sum(s for _, s in entries)}**')
-          out.append('')
-          out.append('## File extensions')
+          out = ['# Public PVZOL cache archive inspection', '',
+                 f'- Files: **{len(entries)}**',
+                 f'- Media-like files: **{len(media)}**',
+                 f'- Total uncompressed bytes: **{sum(s for _, s in entries)}**', '',
+                 '## File extensions']
           out.extend(f'- {k}: {v}' for k, v in ext_counts.most_common())
-          out.append('')
-          out.append('## Media file paths (first 250)')
+          out += ['', '## Media file paths (first 250)']
           out.extend(f'- `{p}` ({s} bytes)' for p, s in media[:250])
-          out.append('')
-          out.append('## Game-related path matches (first 150)')
+          out += ['', '## Game-related path matches (first 150)']
           out.extend(f'- `{p}` ({s} bytes)' for p, s in interesting[:150])
           Path('/tmp/report.md').write_text('\n'.join(out))
           print('\n'.join(out))
-          Path('/tmp/report.md').read_text()
           PY
           cat /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
