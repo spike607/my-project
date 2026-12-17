@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {evolutionRecipes} from "../data/evolution-recipes.js";
-import {inspectEvolution,applyEvolution} from "../systems/evolution-transaction.js";
+import {evolutionRecipes} from "../src/data/evolution-recipes.js";
+import {inspectEvolution,applyEvolution} from "../src/systems/evolution-transaction.js";
 const recipe=evolutionRecipes.find(r=>r.id==="2010-pea-sister-foxflower");
 const plant={id:"pea",name:"黄豆炮妹妹",level:8,hp:43,maxHp:100,attack:18};
 test("first documented 2010 recipe can be inspected when requirements exist",()=>{
