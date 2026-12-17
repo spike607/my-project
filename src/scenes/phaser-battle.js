@@ -158,7 +158,6 @@ export async function mountBattleScene(host, snapshot) {
     render: { antialias: true, pixelArt: false },
     scene: [HuntingBattleScene]
   });
-  activeGame.scene.start("HuntingBattleScene", snapshot);
   return activeGame;
 }
 
