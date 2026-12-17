@@ -1,0 +1,49 @@
+name: Probe original 2012 PVZOL SWF resources
+
+on:
+  push:
+    branches:
+      - research/inspect-public-pvz-cache
+    paths:
+      - .github/workflows/probe-original-2012-swfs.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check known 2012 and character resource paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="http://s46.youkia.pvz.youkia.com"
+          urls=(
+            "$base/youkia/ORGLibs/org_1.swf?_20120307"
+            "$base/youkia/ORGLibs/org_3.swf?_20120307"
+            "$base/youkia/ORGLibs/org_4.swf?_20120307"
+            "$base/youkia/ORGLibs/org_5.swf?_20120307"
+            "$base/youkia/ORGLibs/org_6.swf?_20120307"
+            "$base/youkia/ORGLibs/org_7.swf?_20120307"
+            "$base/youkia/ORGLibs/org_8.swf?_20120307"
+            "$base/youkia/UILibs/arena/tree_2012042414.swf"
+            "$base/youkia/UILibs/helpBattle_2012091301.swf"
+            "$base/youkia/main.swf"
+          )
+          i=0
+          for url in "${urls[@]}"; do
+            i=$((i+1))
+            out="/tmp/pvz-$i.bin"
+            printf '%02d ' "$i"
+            curl -L --max-time 20 -sS -o "$out" -w "HTTP=%{http_code} bytes=%{size_download} type=%{content_type} final=%{url_effective}" "$url"
+            if [ -s "$out" ]; then
+              printf " magic="
+              head -c 3 "$out" | od -An -tx1 | tr -d ' \n'
+              printf " sha256="
+              sha256sum "$out" | cut -d' ' -f1
+            else
+              echo
+            fi
+          done
