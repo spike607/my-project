@@ -72,3 +72,18 @@
 @media(max-width:620px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.garden-slot{align-items:center}.garden-slot>div:nth-child(2){flex:1}.battle-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .battle-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.battle-team .battle-side{width:auto}.plant-card.selected{outline:3px solid #9cba68;background:#e8efd7}.facility.tree{border-left:4px solid #6f9b8b}.facility.tasks{border-left:4px solid #c49a54}.facility.arena{border-left:4px solid #bd8a54}.facility.friends{border-left:4px solid #7e9d59}.facility.warehouse{border-left:4px solid #a75c42}.facility.codex{border-left:4px solid #c49a54}.tree-panel{text-align:center;padding:25px;background:#e8efd7;border:1px solid #bdca9d;border-radius:8px}.tree-art{font-size:100px}.tree-panel .primary:disabled{opacity:.4}.toast{position:fixed;z-index:99;bottom:85px;left:50%;transform:translateX(-50%);padding:11px 18px;background:#263e2b;color:#fff5d8;border:1px solid #d3b56d;border-radius:7px;box-shadow:0 4px 18px #0004;font-size:13px}.region-card .action-btn{margin:3px 0}.region-card .action-btn:disabled{opacity:.35}.battle-log{max-height:150px;overflow:auto}.market-grid .recipe-card{margin:0}@media(max-width:720px){.battle-team{grid-template-columns:repeat(2,minmax(0,1fr))}.battle-sprite{font-size:48px}.facility-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Phaser-rendered hunting battle stage */
+.battle-screen-card{width:min(900px,100%);padding:16px}
+.battle-scene-frame{border:3px solid #c8b98e;background:#b9d49b;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 3px #f4edda}
+.phaser-battle{width:100%;height:300px;min-height:260px;display:block}
+.phaser-battle canvas{display:block;width:100%!important;height:100%!important;object-fit:contain}
+.battle-roster-strip{display:flex;gap:8px;padding:9px;background:#e8e2c9;border-top:1px solid #c4b68d}
+.battle-unit{flex:1;min-width:0;background:#f9f4e2;border:1px solid #d2c49d;border-radius:5px;padding:7px 9px}
+.battle-unit b,.battle-unit span,.battle-unit small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.battle-unit b{font-size:11px;color:#40553b}.battle-unit span,.battle-unit small{font-size:9px;color:#82785e;margin-top:2px}
+.battle-unit .hpbar{height:7px;margin:5px 0 2px}
+.enemy-unit{background:#f4e5d8;border-color:#d5b29b}
+.scene-disclaimer{font-size:10px;color:#8a8069;margin:9px 0 0}
+.scene-error{padding:25px;text-align:center;color:#704538;font-size:12px}
+@media(max-width:600px){.battle-screen-card{padding:10px}.phaser-battle{height:250px;min-height:220px}.battle-roster-strip{gap:4px;padding:6px}.battle-unit{padding:6px 5px}.battle-unit b{font-size:10px}.battle-unit small{font-size:8px}}
