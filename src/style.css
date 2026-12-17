@@ -52,3 +52,21 @@
 .character-fallback{width:100%;height:100%;display:grid;place-items:center;font-size:42px;color:#60734c}
 .original-character-card{display:flex;align-items:center;gap:12px}
 .original-character-card>div:last-child{min-width:0}
+
+
+/* Reconstructed core loop: squad hunting, garden care and coin-only supplies. */
+.hunt-status,.inventory-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 14px;padding:12px 14px;background:#e7edcf;border:1px solid #bdca9d;border-radius:7px}
+.hunt-status b,.inventory-summary b{color:#496b3b;font-size:13px}
+.hunt-status small,.inventory-summary span{font-size:10px;color:#77815e}
+.garden-tools{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.garden-tools span{background:#e7edcf;border:1px solid #c4d1a8;border-radius:20px;padding:7px 12px;font-size:11px;color:#566b42}
+.garden-slot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.garden-slot>div:nth-child(2){min-width:110px}
+.garden-slot .action-btn{font-size:10px;padding:7px 9px}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.market-grid .recipe-card{min-width:0}
+.market-grid .recipe-card small{display:block;color:#8a8067;font-size:10px;margin-top:3px}
+.battle-team{grid-template-columns:repeat(2,minmax(0,1fr))}
+.battle-team .battle-side{min-width:0}
+.battle-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+@media(max-width:620px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.garden-slot{align-items:center}.garden-slot>div:nth-child(2){flex:1}.battle-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
