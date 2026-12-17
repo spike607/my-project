@@ -27,3 +27,14 @@
 .evolution-plant-card b,.evolution-plant-card small{display:block;font-size:10px}
 .evolution-plant-card small{font-size:9px;color:#849071;margin-top:2px}
 @media(max-width:760px){.evolution-workbench{grid-template-columns:1fr}.evolution-guide{display:grid;grid-template-columns:1fr 70px;column-gap:10px}.evolution-guide h3,.evolution-guide p,.evolution-guide small,.evolution-guide a{grid-column:1}.evolution-guide-art{grid-column:2;grid-row:1/4;height:70px}.evolution-recipe{grid-template-columns:1fr 14px 1fr 14px 1fr}.evolution-recipe .action-btn{grid-column:1/-1;width:100%}.evolution-roster{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.evolution-roster h3{grid-column:1/-1}}
+
+/* Original Youkia archival imagery, labeled by source era. */
+.archive-scene{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr;gap:14px;align-items:center;margin:0 0 16px;padding:10px;background:#e6dfc7;border:1px solid #cdbb91;border-radius:7px}
+.archive-scene img{display:block;width:100%;max-height:210px;object-fit:cover;border:3px solid #fff8e6;border-radius:4px}
+.archive-scene b,.archive-scene small{display:block}.archive-scene b{font-family:"Ma Shan Zheng",serif;font-size:20px}.archive-scene small{font-size:11px;color:#776b52;line-height:1.6;margin-top:5px}
+.archive-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 22px}
+.archive-art-card{display:grid;grid-template-columns:minmax(100px,42%) 1fr;gap:10px;align-items:start;background:#fff9e9;border:1px solid #d6c8a7;border-radius:6px;padding:9px;min-width:0}
+.archive-art-card img{width:100%;height:150px;object-fit:contain;background:#e8e2d3;border:1px solid #d4c8ac;border-radius:4px}
+.archive-art-card b,.archive-art-card small{display:block}.archive-art-card b{font-size:13px}.archive-art-card small{font-size:10px;color:#8b7d5e;margin-top:4px}.archive-art-card p{font-size:10px;line-height:1.6;color:#756b55;margin:7px 0}.archive-art-card a{font-size:10px;color:#7c6435}
+.evolution-guide-art{height:138px;overflow:hidden;border-radius:6px;background:#e1e8c8;margin:12px 0;border:1px solid #c8d3a4}.evolution-guide-art img{width:100%;height:100%;object-fit:cover}
+@media(max-width:620px){.archive-gallery{grid-template-columns:1fr}.archive-scene{grid-template-columns:1fr}.archive-scene img{max-height:190px}.archive-art-card{grid-template-columns:38% 1fr}.archive-art-card img{height:125px}}
