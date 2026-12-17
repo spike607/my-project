@@ -1,0 +1,65 @@
+name: Verify and collect official 2010 PVZOL artworks
+
+on:
+  push:
+    branches:
+      - research/inspect-public-pvz-cache
+    paths:
+      - .github/workflows/verify-official-2010-portraits.yml
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download original artworks and verify each file
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          mkdir -p /tmp/portraits
+          base="http://cdn.pvz.youkia.info/uploadimg/image/pvz%20ol"
+          ids=(
+            "1276529325477271181:害羞百合"
+            "1276529422717662689:玫瑰皇后"
+            "12765294681302857960:朋克枪手"
+            "1276529513747250915:海盗炮手"
+            "1276529588764262561:迈克尔杰克逊僵尸"
+            "12765296751788950967:棒球运动员僵尸"
+            "12765297391567392765:乔丹僵尸"
+            "12765298211762436937:小罗纳尔多僵尸"
+          )
+          for item in "${ids[@]}"; do
+            id="${item%%:*}"
+            name="${item#*:}"
+            out="/tmp/portraits/$name.bin"
+            echo "=== $name ==="
+            curl -L --max-time 20 -sS -o "$out" -w "HTTP=%{http_code} bytes=%{size_download} type=%{content_type} final=%{url_effective}\n" "$base/$id.jpg" || true
+            file "$out" || true
+            head -c 16 "$out" | od -An -tx1
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import hashlib
+          for p in sorted(Path('/tmp/portraits').glob('*')):
+              try:
+                  im=Image.open(p)
+                  im.verify()
+                  im=Image.open(p)
+                  print(f'VALID\t{p.stem}.jpg\t{im.format}\t{im.width}x{im.height}\t{p.stat().st_size}\t{hashlib.sha256(p.read_bytes()).hexdigest()}')
+                  p.rename(p.with_suffix('.jpg'))
+              except Exception as e:
+                  print(f'INVALID\t{p.name}\t{p.stat().st_size}\t{e}')
+                  p.unlink()
+          PY
+      - name: Upload valid official artwork previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-2010-pvzol-original-artworks
+          path: /tmp/portraits/*.jpg
+          if-no-files-found: error
+          retention-days: 1
