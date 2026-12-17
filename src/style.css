@@ -44,3 +44,11 @@
 .character-silhouette{height:62px;display:grid;place-items:center;font-size:31px;background:radial-gradient(circle,#e6e9c9,#cbd6aa);border:1px solid #b6c58f;border-radius:5px}
 .original-character-card b,.original-character-card small{display:block}.original-character-card b{font-size:13px}.original-character-card small{font-size:9px;color:#897b5c;line-height:1.5;margin-top:3px}.original-character-card p{font-size:10px;color:#756b55;line-height:1.5;margin:5px 0}.original-character-card em{font-size:9px;color:#8b6c37;font-style:normal}
 @media(max-width:620px){.original-character-grid{grid-template-columns:1fr}}
+
+
+/* 2010 archived character portraits */
+.character-portrait{width:88px;min-width:88px;height:112px;display:grid;place-items:center;overflow:hidden;border:1px solid #b7c99b;border-radius:9px;background:linear-gradient(145deg,#edf5dc,#d5e5bd)}
+.character-portrait img{width:100%;height:100%;object-fit:contain;display:block}
+.character-fallback{width:100%;height:100%;display:grid;place-items:center;font-size:42px;color:#60734c}
+.original-character-card{display:flex;align-items:center;gap:12px}
+.original-character-card>div:last-child{min-width:0}
