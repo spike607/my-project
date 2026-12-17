@@ -15,13 +15,13 @@ test("missing catalyst blocks evolution without changing input objects",()=>{
  assert.equal(plant.name,"黄豆炮妹妹");
  assert.equal(inventory["狐狸花"],0);
 });
-test("successful evolution consumes exactly the documented material and 4800 coins",()=>{
+test("successful evolution consumes the documented material and 4800 coins without inventing stat gains",()=>{
  const result=applyEvolution({recipe,plants:[plant],inventory:{"狐狸花":1},coins:5000});
  assert.equal(result.ok,true);
  assert.equal(result.plants[0].name,"小狐花");
  assert.equal(result.inventory["狐狸花"],0);
  assert.equal(result.coins,200);
- assert.equal(result.plants[0].hp,47);
+ assert.equal(result.plants[0].hp,43);
 });
 test("recipe with unknown coin cost does not invent a cost",()=>{
  const unknownCost=evolutionRecipes.find(r=>r.id==="2010-pea-punk");
