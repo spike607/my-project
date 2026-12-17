@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --check src/game.js && node --test"
+    "test": "node --check src/game.js && node --check src/scenes/phaser-battle.js && node --test"
   }
 }
