@@ -27,6 +27,7 @@ test("browser flow: camp → hunting setup → battle rounds → return, desktop
     await page.locator('[data-action="begin-hunt"]').click();
     await page.locator(".battle-screen-card").waitFor();
     await page.locator("#phaser-battle canvas").waitFor({ timeout: 30000 });
+    await page.waitForTimeout(5000);
     await page.locator('[data-action="round"]').click();
     await page.locator("#phaser-battle canvas").waitFor({ timeout: 30000 });
     await page.locator('[data-action="round"]').click();
