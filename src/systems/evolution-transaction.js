@@ -13,7 +13,7 @@ export function inspectEvolution({recipe,plants,inventory,coins}) {
 export function applyEvolution({recipe,plants,inventory,coins}) {
   const check=inspectEvolution({recipe,plants,inventory,coins});
   if(!check.ok) return {ok:false,errors:check.errors};
-  const nextPlants=plants.map(p=>p===check.plant?{...p,name:recipe.to,emoji:"🌺",maxHp:p.maxHp+10,hp:Math.round((p.hp/Math.max(1,p.maxHp))*(p.maxHp+10)),attack:p.attack+4}: {...p});
+  const nextPlants=plants.map(p=>p===check.plant?{...p,name:recipe.to,emoji:"🌺",maxHp:p.maxHp,hp:p.hp,attack:p.attack}: {...p});
   const nextInventory={...inventory,[recipe.catalyst]:inventory[recipe.catalyst]-(recipe.catalystQuantity||1)};
   return {ok:true,plants:nextPlants,inventory:nextInventory,coins:recipe.coinCost===null?coins:coins-recipe.coinCost};
 }
