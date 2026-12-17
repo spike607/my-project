@@ -29,7 +29,7 @@ export async function mountBattleScene(host, snapshot) {
       this.tweens.add({targets:foe,angle:1.5,duration:900,yoyo:true,repeat:-1,ease:"Sine.easeInOut"});
       this.drawBar(14,h-18,w*.37,snapshot.team.reduce((n,p)=>n+p.hp,0)/Math.max(1,snapshot.team.reduce((n,p)=>n+p.maxHp,0)),0x6c9e4e);
       this.add.text(14,h-30,"我方",{fontSize:"9px",color:"#2f492d"});
-      this.drawBar(w*.62,h-18,w*.34,snapshot.enemyHp/snapshot.enemy.maxHp,0xb85d45);
+      this.drawBar(w*.62,h-18,w*.34,snapshot.enemyHp/snapshot.enemy.hp,0xb85d45);
       this.add.text(w*.62,h-30,"敌方",{fontSize:"9px",color:"#653a2d"});
       if(snapshot.events && snapshot.events.length)this.playEvents(snapshot.events);
       else this.add.text(w*.5,h*.18,"植物小队准备战斗",{fontSize:"11px",color:"#42583a",stroke:"#f6efd7",strokeThickness:3}).setOrigin(.5);
